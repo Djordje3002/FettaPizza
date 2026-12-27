@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ce2d1a">
+  <meta name="description" content="Spin through Fetta's four wood-fired pizzas, mix two halves and build your own pie. An interactive pizzeria concept.">
+  <meta property="og:title" content="Fetta — Pizza, by the half or by the whole">
+  <meta property="og:image" content="https://djordje3002.github.io/FettaPizza/assets/images/oven.jpg">
+  <title>Fetta — Wood-fired pizza</title>
+  <link rel="icon" href="assets/slice.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/images/diavola.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25M17 5l11 11-11 11"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7.5h15l1 12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM8.4 9V6a3.6 3.6 0 0 1 7.2 0v3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="chili" viewBox="0 0 26 26"><path d="M18 6c1-2 2-3 5-4M2 22c8-2 10-9 12-14 2-4 10 0 7 5C18 20 9 24 2 22ZM14 9c2 1 4 0 7 4"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3m-3-3 3 3-3 3M2 18h3q2 0 4-3m5-6q2-3 5-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0c2.2 15 5 18 20 20-15 2.2-18 5-20 20C18 25 15 22 0 20 15 18 18 15 20 0Z"/></symbol>
+    <symbol id="mascot" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M7 22Q20 5 51 8Q59 9 57 15Q56 19 49 18Q31 15 13 29C7 34 2 27 7 22Z"/>
+        <path d="M12 30 42 57Q46 60 46 54L51 18M17 35l3-4q3-3 5 1 1 2-2 8M27 42q5-7 8 3M42 20q0 6 7 7"/>
+        <path d="M30 28l1 3m7-6 1 3M33 36q7 3 10-5"/>
+        <path d="m5 38 3-1M3 45l9-2M10 51l6-3"/>
+      </g>
+    </symbol>
+  </svg>
+  <main>
+    <section class="hero" id="pizzas" aria-label="Pizza menu" aria-roledescription="carousel">
+      <header>
+        <a class="logo" href="#pizzas" aria-label="Fetta home"><svg aria-hidden="true"><use href="#mascot"/></svg>Fetta</a>
+        <nav aria-label="Main" id="nav">
+          <a href="#pizzas">Pizzas<svg viewBox="0 0 66 10" aria-hidden="true"><path d="M2 7Q27 0 64 5Q46 4 20 8"/></svg></a>
+          <a href="#mix">Half &amp; Half</a>
+          <a href="#story">Our story</a>
+        </nav>
+        <div class="tools">
+          <button class="open-bag" aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg>Bag <span class="count">0</span></button>
+          <button id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+        </div>
+      </header>
+      <div class="stage">
+        <h1 class="display" id="title" aria-label="Diavola"><span class="word" aria-hidden="true">Diavola</span></h1>
+        <div class="scenery" aria-hidden="true">
+          <div class="float leaf"><i></i></div>
+          <div class="float pepper"><i></i></div>
+          <div class="float tomato"><i></i></div>
+          <div class="float basil"><i></i></div>
+        </div>
+        <div class="pie-shadow"></div>
+        <div class="plate" id="plate">
+          <div id="tilt">
+            <div id="spin"><img class="pie" draggable="false" alt="Diavola with spicy salami and fresh basil" src="assets/images/diavola.webp" width="1080" height="1080" fetchpriority="high"></div>
+          </div>
+        </div>
+        <div class="note" aria-hidden="true">
+          <span>Hot stuff!</span>
+          <svg viewBox="0 0 105 64"><path d="M100 4C95 46 52 38 64 23C75 10 88 56 7 56M21 45Q14 51 5 56L23 62"/></svg>
+        </div>
+        <button class="circle prev" aria-label="Previous pizza"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Next pizza"><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="info" aria-live="polite" aria-atomic="true">
+        <div class="flavour"><strong>Diavola</strong><span class="heat" aria-label="Spicy"><svg class="icon"><use href="#chili"/></svg><svg class="icon"><use href="#chili"/></svg></span></div>
+        <p>Spicy salami, San Marzano tomatoes, fior di latte and fresh basil.</p>
+      </div>
+      <div class="pagination">
+        <span id="index">01</span><div id="steps"></div><span>04</span>
+      </div>
+      <button class="cta" id="add"><span>Add to bag</span><span class="cost">€15</span><svg class="icon"><use href="#plus"/></svg></button>
+    </section>
+
+    <section id="mix" class="mix" aria-labelledby="mix-head">
+      <a class="scroll-down" href="#mix" aria-label="Scroll to Half and Half"><svg class="icon"><use href="#arrow"/></svg></a>
+      <div class="reveal">
+        <p class="script">The best of both</p>
+        <h2 class="display" id="mix-head">Half <em>&amp;</em> Half</h2>
+        <p>Pick a pizza for each side. We'll bake them as one.</p>
+      </div>
+      <div class="builder">
+        <div class="selector left">
+          <p class="script">Left half</p>
+          <div class="options" role="group" aria-label="Left half"></div>
+        </div>
+        <div class="board">
+          <div class="halves">
+            <button class="slice first" aria-label="Change left half"><img draggable="false" src="assets/images/diavola.webp" alt=""></button>
+            <button class="slice second" aria-label="Change right half"><img draggable="false" src="assets/images/margherita.webp" alt="" loading="lazy"></button>
+          </div>
+          <button class="shuffle" aria-label="Shuffle both halves" title="Shuffle both halves"><svg class="icon"><use href="#shuffle"/></svg></button>
+        </div>
+        <div class="selector right">
+          <p class="script">Right half</p>
+          <div class="options" role="group" aria-label="Right half"></div>
+        </div>
+      </div>
+      <p class="selection" aria-live="polite"></p>
+      <button class="cta" id="add-mix"><span>Add to bag</span><span class="cost"></span><svg class="icon"><use href="#plus"/></svg></button>
+    </section>
+
+    <div class="ribbon" aria-hidden="true"><div class="marquee"></div></div>
+    <section class="story" id="story" aria-labelledby="story-head">
+      <figure><img src="assets/images/oven.jpg" alt="Stretching dough on a floured counter by the wood-fired oven" width="1440" height="960" loading="lazy"></figure>
+      <div class="copy reveal">
+        <p class="script">Our story</p>
+        <h2 class="display" id="story-head">Slow dough.<br>Fast fire.</h2>
+        <p>Fetta means “slice” in Italian. We started with a question at the dinner table. Why should everyone have to agree on one pizza?</p>
+        <p>Now we split the toppings down the middle. One friend gets extra heat, the other gets fresh basil, and both get the same soft, blistered crust.</p>
+        <details><summary>The 48-hour dough</summary><p>Flour, water, salt and a little yeast. We let the dough rest for two days, then stretch each round by hand so the pockets of air stay in the rim.</p></details>
+        <details><summary>90 seconds in the oven</summary><p>We slide the pizza onto hot stone and turn it toward the flame until the edges puff and char. Basil and olive oil go on just before the first cut.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="logo" href="#pizzas"><svg aria-hidden="true"><use href="#mascot"/></svg>Fetta</a>
+    <small>Concept pizzeria · Demo orders only</small>
+    <a class="top" href="#pizzas">Back to top <svg class="icon"><use href="#arrow"/></svg></a>
+  </footer>
+  <button class="floating-bag open-bag" hidden aria-haspopup="dialog"><svg class="icon"><use href="#bag"/></svg>Bag <span class="count">0</span></button>
+  <dialog aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head"><h2 class="display" id="drawer-title">Your bag</h2><button class="close circle" aria-label="Close bag" autofocus><svg class="icon"><use href="#plus"/></svg></button></div>
+      <div id="items" aria-live="polite"></div>
+      <div class="totals">
+        <div class="sum"><b>Total</b><strong id="total"></strong></div>
+        <small>Demo checkout · No payment or real order</small>
+        <button id="checkout" class="cta">Place demo order <svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <noscript>Please enable JavaScript to switch pizzas and build your own.</noscript>
+</body>
+</html>
