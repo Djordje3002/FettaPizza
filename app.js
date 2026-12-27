@@ -49,25 +49,30 @@ function selectPizza(next, dir, initial=false) {
   current = next;
   const pizza = recipes[next];
   hero.style.setProperty('--sauce',pizza.color);
+  hero.dataset.pizza = pizza.id;
   $('meta[name=theme-color]').content = pizza.color;
   writeTitle(pizza.name,dir);
   const old = spin.lastElementChild;
-  const image = initial ? old : new Image();
+  const roll = initial ? old : document.createElement('div');
   if (!initial) {
     // Each moving layer owns its cleanup, even during a rapid series of taps.
+    const {transform,opacity} = getComputedStyle(old);
     old.getAnimations().forEach(a => a.cancel());
-    old.alt = '';
+    old.firstElementChild.alt = '';
     animate(old,[
-      {transform:'translateX(0%) rotate(0deg) scale(1)',opacity:1},
+      {transform,opacity},
       {transform:'translateX(' + (-dir*62) + '%) translateY(19%) rotate(' + (-dir*72) + 'deg) scale(.6)',opacity:0}
     ],490,0,'cubic-bezier(.47,.02,.54,1)').then(() => old.remove());
+    const image = new Image();
     image.className = 'pie';
     image.draggable = false;
     image.src = asset(pizza.id);
     image.alt = pizza.name + ' pizza';
-    spin.append(image);
+    roll.className = 'roll';
+    roll.append(image);
+    spin.append(roll);
   }
-  animate(image,[
+  animate(roll,[
     {opacity:0,transform:'translate(' + (initial ? 0 : dir*70) + '%,26%) rotate(' + (dir*76) + 'deg) scale(.56)'},
     {opacity:1,offset:.41},
     {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1}
@@ -87,8 +92,6 @@ function selectPizza(next, dir, initial=false) {
   animate($('.note path'),[{strokeDasharray:'230',strokeDashoffset:230},{strokeDasharray:'230',strokeDashoffset:0}],880,490);
   ornaments.forEach((el,i) => {
     const sign = i % 2 ? 1 : -1;
-    if (i === 1) el.style.setProperty('--pos', ['100% 0','0 100%','100% 100%','0 0'][next]);
-    if (i === 2) el.style.setProperty('--pos', ['0 100%','0 0','0 0','100% 100%'][next]);
     animate(el,[
       {transform:'translate(' + sign*50 + '%,' + (i<2 ? '-65%' : '65%') + ') rotate(' + dir*65 + 'deg) scale(.4)',opacity:0},
       {transform:'none',opacity:1}
@@ -120,7 +123,7 @@ document.addEventListener('keydown',event => {
 const stage = $('.stage'), tilt = $('#tilt');
 const target = {x:0,y:0,drag:0,scroll:0};
 const position = {...target};
-const photo = $('.story img');
+const photo = $('.story img'), rightMenu = $('.right .options'), shortcut = $('.floating-bag');
 let frame = 0;
 function requestPaint() {
   if (!frame && !motion.matches) frame = requestAnimationFrame(paint);
@@ -146,8 +149,10 @@ function paint() {
 function onScroll() {
   const heroHeight = hero.offsetHeight;
   const away = window.scrollY > heroHeight;
-  spin.style.animationPlayState = away ? 'paused' : 'running';
-  $('.floating-bag').hidden = window.scrollY < heroHeight*.86 || !Object.keys(bag).length;
+  spin.style.setProperty('--play',away ? 'paused' : 'running');
+  const area = rightMenu.getBoundingClientRect();
+  const coversMenu = area.bottom > innerHeight - 88 && area.top < innerHeight;
+  shortcut.hidden = coversMenu || window.scrollY < heroHeight*.86 || !Object.keys(bag).length;
   if (motion.matches) return;
   target.scroll = clamp(window.scrollY/heroHeight,0,1);
   const pos = photo.parentNode.getBoundingClientRect();
@@ -310,6 +315,26 @@ function renderBag(confirmed=false) {
     items.append(row);
   });
 }
+// Reuse the actual preview to carry the chosen pie into its place in the drawer.
+function flyToBag(key,row) {
+  if (motion.matches) return;
+  const source = (key.includes('/') ? $('.board') : plate).getBoundingClientRect();
+  const thumb = row.querySelector('.halves');
+  const end = thumb.getBoundingClientRect();
+  const dx = source.left + source.width/2 - end.left - end.width/2;
+  const dy = clamp(source.top + source.height/2,60,innerHeight-60) - end.top - end.height/2;
+  const flight = thumb.cloneNode(true);
+  flight.className = 'travelling';
+  Object.assign(flight.style,{top:end.top+'px',left:end.left+'px',width:end.width+'px'});
+  drawer.append(flight);
+  animate(thumb,[{opacity:0},{opacity:1}],140,525);
+  animate(flight,[
+    {transform:'translate('+dx+'px,'+dy+'px) rotate(-65deg) scale(2.1)',opacity:0},
+    {opacity:1,offset:.16},
+    {transform:'translate('+dx*.55+'px,'+(dy*.42-50)+'px) rotate(-32deg) scale(1.65)',offset:.44},
+    {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1}
+  ],650,0,'cubic-bezier(.36,.05,.2,1)').then(() => flight.remove());
+}
 function openBag(key) {
   if (key) {
     bag = change(bag,key,1);
@@ -317,16 +342,20 @@ function openBag(key) {
   }
   renderBag();
   drawer.showModal();
-  animate(drawer,[{transform:'translateX(100%)'},{transform:'none'}],540);
   const rows = $$('.line');
-  rows.forEach((el,i) => animate(el,[{opacity:0,translate:'28px'},{opacity:1,translate:'0px'}],420,100+i*38));
-  if (key) rows[Object.keys(bag).indexOf(key)].scrollIntoView({block:'nearest',behavior:'instant'});
+  if (key) {
+    const row = rows[Object.keys(bag).indexOf(key)];
+    row.scrollIntoView({block:'nearest',behavior:'instant'});
+    flyToBag(key,row);
+  }
+  animate($('.drawer'),[{transform:'translateX(100%)'},{transform:'none'}],540);
+  rows.forEach((el,i) => animate(el,[{opacity:0,translate:'28px'},{opacity:1,translate:'0px'}],420,100+Math.min(i,5)*38));
 }
 let closing = false;
 async function closeBag() {
   if (closing) return;
   closing = true;
-  await animate(drawer,[{transform:'none'},{transform:'translateX(100%)'}],290,0,'cubic-bezier(.45,0,.8,.42)');
+  await animate($('.drawer'),[{transform:'none'},{transform:'translateX(100%)'}],290,0,'cubic-bezier(.45,0,.8,.42)');
   drawer.close();
   closing = false;
 }
@@ -344,5 +373,6 @@ $('#checkout').onclick = () => {
   $('.empty button').focus();
 };
 window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
 save();
 

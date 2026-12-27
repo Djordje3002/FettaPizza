@@ -11,9 +11,9 @@
   <link rel="icon" href="assets/slice.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/images/diavola.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="menu.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,7 +57,7 @@
         <div class="pie-shadow"></div>
         <div class="plate" id="plate">
           <div id="tilt">
-            <div id="spin"><img class="pie" draggable="false" alt="Diavola with spicy salami and fresh basil" src="assets/images/diavola.webp" width="1080" height="1080" fetchpriority="high"></div>
+            <div id="spin"><div class="roll"><img class="pie" draggable="false" alt="Diavola with spicy salami and fresh basil" src="assets/images/diavola.webp" width="1080" height="1080" fetchpriority="high"></div></div>
           </div>
         </div>
         <div class="note" aria-hidden="true">
@@ -78,7 +78,6 @@
     </section>
 
     <section id="mix" class="mix" aria-labelledby="mix-head">
-      <a class="scroll-down" href="#mix" aria-label="Scroll to Half and Half"><svg class="icon"><use href="#arrow"/></svg></a>
       <div class="reveal">
         <p class="script">The best of both</p>
         <h2 class="display" id="mix-head">Half <em>&amp;</em> Half</h2>
