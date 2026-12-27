@@ -159,7 +159,9 @@ button:active,#add:active{transform:scale(.96)}
 .shuffle{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;border:0;background:var(--cream);color:var(--red);width:clamp(52px,5vw,92px);aspect-ratio:1;border-radius:50%;justify-content:center;box-shadow:0 6px 19px #451b1359}
 .shuffle .icon{width:44%;height:44%}
 .selection{font-weight:800;margin:0 0 1em}
-#add-mix{margin:auto}
+.mix-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.mix-bag{color:var(--red);animation:pop .5s var(--ease)}
+.mix-bag .count{background:var(--red);color:var(--cream)}
 .ribbon{position:relative;background:var(--red);color:var(--cream);overflow:hidden;padding:1.5vw 0}
 .marquee{display:flex;width:max-content;animation:slide 26s linear infinite}
 .marquee span{font:400 clamp(32px,4.6vw,90px)/1.2 Anton,Impact,sans-serif;white-space:nowrap;text-transform:uppercase;display:flex;align-items:center}
@@ -184,8 +186,7 @@ footer small{font-size:clamp(13px,1vw,20px)}
 .top .icon{rotate:-90deg}
 
 /* Bag */
-.floating-bag{position:fixed;z-index:5;right:22px;bottom:24px;background:var(--red);color:var(--cream);border:1px solid var(--cream);box-shadow:0 5px 20px #35140c25;animation:pop .5s var(--ease)}
-@keyframes pop{from{transform:translateY(130%);opacity:0}}
+@keyframes pop{from{transform:scale(.86);opacity:0}}
 html:has(dialog[open]){overflow:hidden}
 dialog{padding:0;margin:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:100%;color:var(--ink);background:none;border:none;overflow:hidden}
 dialog::backdrop{background:#1a090967;backdrop-filter:blur(5px)}
@@ -291,7 +292,7 @@ dialog::backdrop{background:#1a090967;backdrop-filter:blur(5px)}
   .copy h2{font-size:15vw}
   footer{flex-wrap:wrap;padding:32px 6vw 42px}
   footer small{order:3;width:100%}
-  .floating-bag{right:12px;bottom:12px}
+  .mix-actions{flex-direction:column}
   .line{gap:10px}
   .line-label{font-size:15px}
 }

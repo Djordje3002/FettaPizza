@@ -123,7 +123,7 @@ document.addEventListener('keydown',event => {
 const stage = $('.stage'), tilt = $('#tilt');
 const target = {x:0,y:0,drag:0,scroll:0};
 const position = {...target};
-const photo = $('.story img'), rightMenu = $('.right .options'), shortcut = $('.floating-bag');
+const photo = $('.story img');
 let frame = 0;
 function requestPaint() {
   if (!frame && !motion.matches) frame = requestAnimationFrame(paint);
@@ -150,9 +150,6 @@ function onScroll() {
   const heroHeight = hero.offsetHeight;
   const away = window.scrollY > heroHeight;
   spin.style.setProperty('--play',away ? 'paused' : 'running');
-  const area = rightMenu.getBoundingClientRect();
-  const coversMenu = area.bottom > innerHeight - 88 && area.top < innerHeight;
-  shortcut.hidden = coversMenu || window.scrollY < heroHeight*.86 || !Object.keys(bag).length;
   if (motion.matches) return;
   target.scroll = clamp(window.scrollY/heroHeight,0,1);
   const pos = photo.parentNode.getBoundingClientRect();
@@ -271,6 +268,7 @@ function save() {
   try { localStorage.setItem(storageKey,JSON.stringify(bag)); } catch { /* session only */ }
   const {count} = summarize(bag);
   $$('.count').forEach(counter => counter.textContent = count);
+  $('.mix-bag').hidden = count === 0;
   onScroll();
 }
 function renderBag(confirmed=false) {
